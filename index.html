@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Bogura Strangers Hosting — fast, simple web hosting from Bogura, Bangladesh. Sweet and easy, like Bogura doi. SSD storage, free SSL, Bangla support.">
+<meta property="og:title" content="Bogura Strangers Hosting — Simple, sweet web hosting from Bogura">
+<meta property="og:description" content="Fast SSD hosting with free SSL and friendly Bangla support. Pick a plan, we handle the setup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bogurastrangers.xyz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M18 38h64c0 26-12 44-32 44S18 64 18 38Z' fill='%23b85c2e'/%3E%3Cellipse cx='50' cy='38' rx='32' ry='9' fill='%23fff6e8'/%3E%3Cellipse cx='50' cy='38' rx='18' ry='5' fill='%23e9a13b'/%3E%3C/svg%3E">
+<title>Bogura Strangers Hosting — Simple, sweet web hosting from Bogura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8ec; --bg2:#ffefd6; --card:#fffdf8; --ink:#3d2415; --muted:#7a5a44;
+    --clay:#b85c2e; --clay-dark:#94451f; --caramel:#e9a13b; --cream:#fff3df;
+    --line:#f0ddc2; --shadow:0 18px 44px rgba(148,69,31,.16);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#21140d; --bg2:#2b1a10; --card:#2e1d12; --ink:#ffeeda; --muted:#d8b491;
+      --clay:#e08a4e; --clay-dark:#f0a468; --caramel:#e9a13b; --cream:#382416;
+      --line:#4a2f1c; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:"Hind Siliguri",system-ui,sans-serif;
+    background:
+      radial-gradient(720px 420px at 88% -6%, var(--bg2), transparent 65%),
+      radial-gradient(560px 380px at -10% 34%, var(--bg2), transparent 60%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.55;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* announcement strip + top bar */
+  .announce{background:linear-gradient(90deg,var(--clay-dark),var(--clay));color:#fff8ec;text-align:center;
+    padding:9px 16px;font-weight:600;font-size:.96rem}
+  .announce a{color:#ffe9c4;font-weight:800;text-decoration:none;white-space:nowrap}
+  .announce a:hover{text-decoration:underline}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.12rem;text-decoration:none;min-height:44px}
+  .brand svg{width:38px;height:38px;flex:none}
+  .brand small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:500;font-size:.78rem;color:var(--muted);line-height:1.1}
+  .nav{display:flex;gap:4px;align-items:center}
+  .nav a{text-decoration:none;font-weight:600;color:var(--muted);padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav a:hover{color:var(--clay-dark);background:var(--cream)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+    padding:12px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;
+    font-family:"Baloo Da 2",cursive;font-weight:700;font-size:1.06rem;line-height:1.15;
+    background:linear-gradient(180deg,#cf6d36,var(--clay-dark));color:#fff8ec;
+    box-shadow:0 10px 24px rgba(148,69,31,.32), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(148,69,31,.36), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn:active{transform:translateY(0)}
+  .btn.small{min-height:44px;padding:9px 20px;font-size:.98rem}
+  .btn.ghost{background:transparent;color:var(--clay-dark);box-shadow:inset 0 0 0 2px var(--line)}
+  .btn:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:50px 0 38px;position:relative}
+  .btn.hero-cta{min-height:64px;padding:16px 38px;font-size:1.24rem;animation:cta-ring 2.6s ease-in-out infinite}
+  @keyframes cta-ring{
+    0%,100%{box-shadow:0 12px 28px rgba(148,69,31,.34),0 0 0 0 rgba(233,161,59,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+    50%{box-shadow:0 12px 28px rgba(148,69,31,.34),0 0 0 10px rgba(233,161,59,0),inset 0 1px 0 rgba(255,255,255,.35)}
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:1.5px dashed var(--caramel);
+    color:var(--clay-dark);font-weight:700;border-radius:999px;padding:6px 16px;font-size:.95rem;
+  }
+  h1{font-family:"Baloo Da 2",cursive;font-weight:800;font-size:clamp(2.7rem,7.5vw,4.6rem);line-height:1.05;margin:20px 0 8px;letter-spacing:.2px}
+  h1 .sweet{color:var(--clay);white-space:nowrap;text-decoration:underline wavy var(--caramel) 4px;text-underline-offset:10px}
+  .tagline{font-family:"Baloo Da 2",cursive;font-weight:700;font-size:clamp(1.4rem,3.6vw,1.9rem);margin:6px 0 12px}
+  .sub{color:var(--muted);font-size:1.18rem;max-width:34rem;margin:0 0 28px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-note{color:var(--muted);font-size:.95rem}
+  .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-weight:600}
+  .ticks li{display:flex;align-items:center;gap:7px}
+  .ticks svg{width:18px;height:18px;color:var(--clay);flex:none}
+
+  /* hero art + floating status card */
+  .art{position:relative}
+  .art::before{
+    content:"";position:absolute;width:min(360px,80%);aspect-ratio:1;border:2.5px dashed var(--caramel);
+    border-radius:50%;top:-42px;right:-14px;opacity:.55;pointer-events:none;
+  }
+  .art::after{
+    content:"";position:absolute;width:120px;height:120px;left:-26px;top:38%;pointer-events:none;opacity:.8;
+    background:radial-gradient(circle,var(--caramel) 3.5px,transparent 4px) 0 0/26px 26px;
+  }
+  .art .frame{
+    position:relative;z-index:1;
+    border-radius:190px 190px var(--radius) var(--radius);overflow:hidden;border:6px solid var(--card);
+    box-shadow:var(--shadow);background:var(--cream);
+  }
+  .art img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:center 62%}
+  .float-card{
+    position:absolute;z-index:2;left:-14px;bottom:26px;width:min(300px,80%);background:var(--card);
+    border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;
+    box-shadow:var(--shadow);padding:14px 16px;transform:rotate(-1.6deg);
+  }
+  .float-card .site{font-family:"Baloo Da 2",cursive;font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#4caf6d;flex:none;box-shadow:0 0 0 4px rgba(76,175,109,.18)}
+  .float-card ul{list-style:none;margin:8px 0 0;padding:0;color:var(--muted);font-size:.94rem;display:grid;gap:3px}
+  .float-card li{display:flex;justify-content:space-between;gap:12px}
+  .float-card li strong{color:var(--ink);font-weight:700}
+  .float-badge{
+    position:absolute;z-index:2;right:-8px;top:34px;background:var(--clay);color:#fff8ec;font-family:"Baloo Da 2",cursive;
+    font-weight:700;border-radius:999px;padding:8px 16px;transform:rotate(3deg);box-shadow:var(--shadow);font-size:.95rem;
+  }
+
+  /* ad slots — live Adsterra units (Efty's codes, placed unchanged) */
+  .ad-slot{margin:34px auto 6px;max-width:760px;text-align:center}
+  .ad-slot .ad-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .ad-slot iframe{max-width:100%!important;border:0}
+  .ad-slot.ad-rectangle{max-width:360px}
+  .ad-slot.ad-native{max-width:920px}
+  .ad-slot.ad-scripts{margin:0;max-width:none}
+  .direct-link{
+    display:flex;flex-direction:column;align-items:center;gap:6px;max-width:340px;margin:0 auto;
+    border:2px dashed var(--caramel);border-radius:18px;background:var(--cream);
+    padding:34px 22px;text-decoration:none;color:var(--ink);
+  }
+  .direct-link .direct-title{font-family:"Baloo Da 2",cursive;font-weight:700;font-size:1.2rem}
+  .direct-link .direct-cta{color:var(--clay-dark);font-weight:800}
+  .direct-link:hover .direct-cta{text-decoration:underline}
+
+  /* sections */
+  section{padding:44px 0 8px}
+  h2{font-family:"Baloo Da 2",cursive;font-weight:800;font-size:clamp(1.7rem,4.5vw,2.3rem);margin:0 0 8px;line-height:1.15}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:42rem;margin:0 0 24px}
+
+  /* plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:28px 24px;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .plan.popular{border:2.5px solid var(--clay);box-shadow:var(--shadow)}
+  .plan .flag{
+    position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;
+    background:var(--clay);color:#fff8ec;font-family:"Baloo Da 2",cursive;font-weight:700;
+    border-radius:999px;padding:5px 16px;font-size:.9rem;box-shadow:var(--shadow);
+  }
+  .plan .pot{width:46px;height:46px;margin-bottom:10px}
+  .plan h3{font-family:"Baloo Da 2",cursive;font-size:1.45rem;margin:0}
+  .plan .for{color:var(--muted);margin:2px 0 16px;font-size:.99rem}
+  .plan .price{font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.5rem;color:var(--clay-dark);line-height:1.15}
+  .plan .price .per{font-size:1rem;font-weight:700;color:var(--muted)}
+  .plan .sample-tag{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--cream);border:1.5px dashed var(--caramel);color:var(--clay-dark);font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+  .plan .price small{display:block;font-family:"Hind Siliguri",sans-serif;font-weight:500;font-size:.9rem;color:var(--muted)}
+  .plan ul{list-style:none;margin:18px 0 24px;padding:18px 0 0;border-top:1.5px dashed var(--line);display:grid;gap:10px;color:var(--muted)}
+  .plan li{display:flex;gap:9px;align-items:flex-start}
+  .plan li svg{width:18px;height:18px;color:var(--clay);flex:none;margin-top:3px}
+  .plan li strong{color:var(--ink)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plans-note{color:var(--muted);text-align:center;margin:20px auto 0;max-width:38rem}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .card .ico{width:48px;height:48px;border-radius:15px;background:var(--cream);display:grid;place-items:center;color:var(--clay);margin-bottom:13px}
+  .card .ico svg{width:25px;height:25px}
+  .card h3{font-family:"Baloo Da 2",cursive;font-size:1.18rem;margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:.99rem}
+
+  /* why us / uptime & support banner */
+  .banner{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-top:10px}
+  .banner img{display:block;width:100%;height:100%;min-height:380px;object-fit:cover;object-position:center right}
+  .banner-copy{position:absolute;left:26px;top:50%;transform:translateY(-50%);max-width:27rem;
+    background:var(--card);background:color-mix(in srgb,var(--card) 94%,transparent);
+    border:1.5px dashed var(--caramel);border-radius:22px;padding:24px 26px}
+  .banner-copy h2{font-size:clamp(1.5rem,3.4vw,2rem)}
+  .banner-copy p{color:var(--muted);margin:0 0 14px}
+  .banner-copy ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;color:var(--muted);font-weight:600}
+  .banner-copy li{display:flex;gap:9px;align-items:flex-start}
+  .banner-copy li svg{width:18px;height:18px;color:var(--clay);flex:none;margin-top:3px}
+  .banner-copy li strong{color:var(--ink)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+  .step::before{
+    counter-increment:step;content:counter(step);font-family:"Baloo Da 2",cursive;font-weight:800;
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:13px;
+    background:var(--cream);color:var(--clay-dark);border:2px dashed var(--caramel);font-size:1.15rem;
+  }
+  .step h3{font-family:"Baloo Da 2",cursive;font-size:1.18rem;margin:0 0 6px}
+  .step p{margin:0;color:var(--muted)}
+
+  /* faq */
+  .faq{max-width:46rem;display:grid;gap:12px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+  .faq summary{cursor:pointer;font-family:"Baloo Da 2",cursive;font-weight:700;font-size:1.08rem;
+    padding:14px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--clay);flex:none}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:0 0 16px;color:var(--muted)}
+
+  /* final cta + footer */
+  .final{text-align:center;padding:64px 0 26px}
+  .final p{color:var(--muted);font-size:1.12rem;margin:0 auto 26px;max-width:36rem}
+  .final .cta-row{justify-content:center}
+  footer{border-top:1.5px dashed var(--line);margin-top:44px;padding:36px 0 30px;color:var(--muted)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px;margin-bottom:26px}
+  .foot-brand{display:flex;align-items:center;gap:10px;font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.1rem;color:var(--ink)}
+  .foot-brand svg{width:34px;height:34px;flex:none}
+  footer p{margin:10px 0 0;max-width:22rem}
+  footer h3{font-family:"Baloo Da 2",cursive;font-size:1.02rem;color:var(--ink);margin:4px 0 10px}
+  .foot-links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  footer a{font-weight:600;color:var(--clay-dark);text-decoration:none;padding:6px 2px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+  .foot-bottom{border-top:1.5px dashed var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between}
+  .made{font-family:"Baloo Da 2",cursive;font-weight:700;color:var(--ink)}
+
+  /* sticky bar on phones */
+  .sticky-cta{
+    display:none;position:fixed;z-index:20;left:12px;right:12px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:999px;box-shadow:var(--shadow);padding:8px 8px 8px 20px;
+  }
+  .sticky-cta .sticky-text{flex:1;min-width:0;line-height:1.2}
+  .sticky-cta .sticky-text strong{font-family:"Baloo Da 2",cursive;font-size:1.02rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta .sticky-text span{color:var(--muted);font-size:.85rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky-cta .btn{flex:none;min-height:50px;padding:11px 22px}
+
+  .reveal{transform:translateY(10px);transition:transform .55s ease}
+  .reveal.in{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{transform:none;transition:none}
+    .btn{transition:none}
+    .btn.hero-cta{animation:none}
+  }
+  @media (max-width:1020px){.nav{display:none}}
+  @media (max-width:880px){
+    body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .sticky-cta{display:flex}
+    .hero{grid-template-columns:1fr;gap:34px;padding-top:30px}
+    .art{max-width:480px;margin:0 auto;width:100%}
+    .plans{grid-template-columns:1fr;max-width:30rem;margin:0 auto}
+    .plan.popular{order:-1}
+    .grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .banner img{min-height:520px}
+    .banner-copy{left:14px;right:14px;top:auto;bottom:14px;transform:none;max-width:none;padding:18px 20px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .topbar .btn{display:none}
+    .steps{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .float-card{left:4px;bottom:14px}
+    .float-badge{right:4px;top:20px}
+    .cta-row .btn{flex:1 1 100%}
+    .btn.hero-cta{padding:16px 24px}
+    .cta-note{width:100%;text-align:center}
+    .announce{font-size:.9rem}
+    .banner img{min-height:560px;object-position:72% center}
+  }
+</style>
+</head>
+<body>
+<div class="announce">বগুড়ার দই-এর মতো মিষ্টি হোস্টিং — fast SSD hosting from Bogura &nbsp;<a href="#plans">See plans &rarr;</a></div>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Bogura Strangers Hosting home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 36h72c0 28-13 48-36 48S14 64 14 36Z" fill="#b85c2e"/><path d="M20 52c18 8 42 8 60 0" stroke="#fff3df" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/><ellipse cx="50" cy="36" rx="36" ry="10" fill="#fff6e8"/><ellipse cx="50" cy="36" rx="20" ry="5.5" fill="#e9a13b"/></svg>
+      <span>Bogura Strangers Hosting<small>Bogura, Bangladesh · web hosting</small></span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#plans">Plans</a>
+      <a href="#features">Features</a>
+      <a href="#why">Why us</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Start Chatting</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="pill">বগুড়ার দই · sweet, simple hosting</span>
+        <h1>Hosting as sweet as <span class="sweet">Bogura doi</span></h1>
+        <p class="tagline">Your website, online — without the headache</p>
+        <p class="sub">Bogura Strangers Hosting gives your site a fast, safe home on the internet. Pick a plan, tell us about your site, and we handle the setup — in plain Bangla, with no confusing tech talk.</p>
+        <div class="cta-row">
+          <a class="btn hero-cta" href="#plans">See Hosting Plans
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Start Chatting</a>
+          <span class="cta-note">Free SSL · Bangla support · easy setup</span>
+        </div>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fast SSD storage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Free SSL certificate</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Support in Bangla</li>
+        </ul>
+      </div>
+
+      <div class="art">
+        <div class="frame">
+          <img src="assets/doi-pot.webp" alt="A clay pot of Bogura doi with marigold flowers, its steam curling up into two chat bubbles" width="1408" height="1760">
+        </div>
+        <div class="float-badge">Fast SSD hosting</div>
+        <div class="float-card" aria-hidden="true">
+          <div class="site"><span class="dot"></span>your-website.com</div>
+          <ul>
+            <li><span>Status</span><strong>Online</strong></li>
+            <li><span>SSL certificate</span><strong>Active</strong></li>
+            <li><span>Backups</span><strong>Automatic</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adsterra slot 1: 728x90 banner (code placed exactly as supplied) -->
+    <div class="ad-slot" id="ad-slot-1">
+      <span class="ad-label">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '9567e2523015186ee84b14d722ab52da',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/9567e2523015186ee84b14d722ab52da"></script>
+    </div>
+
+    <section class="reveal" id="plans" aria-labelledby="plans-h">
+      <h2 id="plans-h">Pick your pot — hosting plans</h2>
+      <p class="lead">Bogura Strangers Hosting Company — three simple, low-price plans, like doi pots at the shop: small for a personal site, big for a growing business. Every plan includes free SSL and friendly Bangla support.</p>
+      <div class="plans">
+        <article class="plan">
+          <svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40h56c0 22-10 38-28 38S22 62 22 40Z" fill="#b85c2e"/><ellipse cx="50" cy="40" rx="28" ry="8" fill="#fff6e8"/><ellipse cx="50" cy="40" rx="15" ry="4.5" fill="#e9a13b"/></svg>
+          <h3>Starter</h3>
+          <p class="for">For a personal site, portfolio, or your first blog.</p>
+          <div class="price">৳99<span class="per">/month</span><span class="sample-tag">Sample price</span><small>demo price for display — final price confirmed on contact</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>2 GB SSD</strong> storage</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>20 GB</strong> monthly bandwidth</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>1 website</strong> · connect your own domain</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Free SSL</strong> certificate</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>One-click WordPress</strong> install</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Bangla support</strong> · free setup help</span></li>
+          </ul>
+          <a class="btn ghost" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Ask about Starter</a>
+        </article>
+
+        <article class="plan popular">
+          <span class="flag">Most popular</span>
+          <svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 36h72c0 28-13 48-36 48S14 64 14 36Z" fill="#b85c2e"/><path d="M20 52c18 8 42 8 60 0" stroke="#fff3df" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/><ellipse cx="50" cy="36" rx="36" ry="10" fill="#fff6e8"/><ellipse cx="50" cy="36" rx="20" ry="5.5" fill="#e9a13b"/></svg>
+          <h3>Standard</h3>
+          <p class="for">For shops, services, and growing local brands.</p>
+          <div class="price">৳199<span class="per">/month</span><span class="sample-tag">Sample price</span><small>demo price for display — final price confirmed on contact</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>10 GB SSD</strong> storage</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>100 GB</strong> monthly bandwidth</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>5 websites</strong> · free domain for the first year</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Free SSL</strong> for every site</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Automatic backups</strong> + business email</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Priority Bangla support</strong></span></li>
+          </ul>
+          <a class="btn" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Ask about Standard</a>
+        </article>
+
+        <article class="plan">
+          <svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 32h80c0 32-15 54-40 54S10 64 10 32Z" fill="#94451f"/><path d="M17 50c20 9 46 9 66 0" stroke="#fff3df" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/><ellipse cx="50" cy="32" rx="40" ry="11" fill="#fff6e8"/><ellipse cx="50" cy="32" rx="23" ry="6" fill="#e9a13b"/></svg>
+          <h3>Business</h3>
+          <p class="for">For busy sites that need extra speed and room.</p>
+          <div class="price">৳399<span class="per">/month</span><span class="sample-tag">Sample price</span><small>demo price for display — final price confirmed on contact</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>30 GB SSD</strong> storage</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>300 GB</strong> monthly bandwidth</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Unlimited websites</strong> · free domain for the first year</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Free SSL</strong> + extra speed for high-traffic days</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Free site migration</strong> from your old host</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Personal Bangla support</strong>, start to finish</span></li>
+          </ul>
+          <a class="btn ghost" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Ask about Business</a>
+        </article>
+      </div>
+      <p class="plans-note"><strong>Note:</strong> the prices above are sample prices shown for display only — the real price will be confirmed when you contact us, and prices may change later. Not sure which pot fits? Message us and tell us about your site — we will suggest the right plan, no pressure to buy the big one.</p>
+    </section>
+
+    <!-- Adsterra slot 2: 468x60 banner (code placed exactly as supplied) -->
+    <div class="ad-slot" id="ad-slot-2">
+      <span class="ad-label">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '5972c26f6d69255b27cc98381051cd03',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/5972c26f6d69255b27cc98381051cd03"></script>
+    </div>
+
+    <section class="reveal" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Everything your site needs</h2>
+      <p class="lead">Nothing extra, nothing missing. The essentials, done properly — so your visitors just see a fast, trustworthy website.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Fast SSD speed</h3>
+          <p>Pages load quickly on phone and computer alike, so visitors stay instead of bouncing away.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.9"/></svg></div>
+          <h3>Free SSL security</h3>
+          <p>The padlock in the browser bar, included with every plan — your visitors' data stays protected.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Automatic backups</h3>
+          <p>Your site is backed up regularly, so a mistake or a bad update is never the end of the story.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 9h17M7 6.8h.01M10 6.8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <h3>Easy control panel</h3>
+          <p>Manage files, email, and domains from one simple dashboard — no technical degree required.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <h3>One-click installs</h3>
+          <p>WordPress and other popular tools install in a click, so you can start publishing the same day.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 14.5h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <h3>Bangla support</h3>
+          <p>Stuck at midnight before a launch? Talk to a real person, in Bangla, who knows your site.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Adsterra slot 3: native unit (code placed exactly as supplied) -->
+    <div class="ad-slot ad-native" id="ad-slot-3">
+      <span class="ad-label">Advertisement</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/9d9d0bfe50169c4684ff010fcf03e379"></script>
+      <div id="container-9d9d0bfe50169c4684ff010fcf03e379"></div>
+    </div>
+
+    <section class="reveal" id="why" aria-labelledby="why-h">
+      <div class="banner">
+        <img src="assets/adda-banner.webp" alt="Campus friends laughing over clay cups of tea at a Bogura tea stall with doi pots and marigolds" width="2288" height="1088">
+        <div class="banner-copy">
+          <h2 id="why-h">Why choose us? We are from here</h2>
+          <p>Big foreign hosts treat you like a ticket number. We are a Bogura team — we answer like neighbours, and we keep your site up like it is our own shop.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Uptime watched around the clock</strong> — if something slows down, we notice and fix it.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Support in Bangla</strong>, explained simply, without copy-paste replies.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Honest advice</strong> — we will tell you if the small plan is enough.</span></li>
+          </ul>
+          <a class="btn" href="#plans">See Hosting Plans</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra slot 4: 300x250 banner (code placed exactly as supplied) -->
+    <div class="ad-slot ad-rectangle" id="ad-slot-4">
+      <span class="ad-label">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : '244c2a4b3c76e234d9bdae1c749f24c8',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/244c2a4b3c76e234d9bdae1c749f24c8"></script>
+    </div>
+
+    <section class="reveal" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p class="lead">Three small steps — less time than finishing a cup of doi.</p>
+      <div class="steps">
+        <article class="step">
+          <h3>Choose your plan</h3>
+          <p>Starter, Standard, or Business. Not sure? Tell us about your site and we will point you to the right one.</p>
+        </article>
+        <article class="step">
+          <h3>We set everything up</h3>
+          <p>Domain, SSL, email, WordPress — we prepare it all and hand you a ready-to-use site.</p>
+        </article>
+        <article class="step">
+          <h3>You go live</h3>
+          <p>Share your link with the world. We keep watch on speed, backups, and uptime behind the scenes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Adsterra slot 5: 320x50 banner (code placed exactly as supplied) -->
+    <div class="ad-slot" id="ad-slot-5">
+      <span class="ad-label">Advertisement</span>
+      <script>
+        atOptions = {
+          'key' : 'eb642e4c9052e84453251e4a77ca422c',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/eb642e4c9052e84453251e4a77ca422c"></script>
+    </div>
+
+    <section class="reveal" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions, answered</h2>
+      <p class="lead">Everything you need to know before your site moves in.</p>
+      <div class="faq">
+        <details>
+          <summary>How much does hosting cost?</summary>
+          <p>The prices on this page are sample prices shown for display. Your real price depends on the plan and whether you pay monthly or yearly, so we confirm it personally when you contact us — no hidden charges added later, and prices may change over time.</p>
+        </details>
+        <details>
+          <summary>I already have a website elsewhere. Can you move it?</summary>
+          <p>Yes. On the Business plan migration is free, and for other plans we will help you move your site over without downtime, so your visitors never notice the change.</p>
+        </details>
+        <details>
+          <summary>Do I need technical knowledge?</summary>
+          <p>Not at all. We handle the setup, and the control panel is made for beginners. If you ever get stuck, support answers in Bangla and walks you through it step by step.</p>
+        </details>
+        <details>
+          <summary>Is SSL really free?</summary>
+          <p>Yes — every plan includes a free SSL certificate, so your site shows the padlock in the browser and your visitors' information stays encrypted.</p>
+        </details>
+        <details>
+          <summary>What if my site grows and needs more room?</summary>
+          <p>You can move up to a bigger plan any time. We handle the upgrade for you, and your site stays online while it happens.</p>
+        </details>
+        <details>
+          <summary>How do I get started?</summary>
+          <p>Pick a plan above and message us, or simply open Bogura Strangers and say hello — tell us what kind of site you want, and we will take it from there.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Adsterra slot 6: direct link (code placed exactly as supplied) -->
+    <div class="ad-slot ad-rectangle" id="ad-slot-6">
+      <span class="ad-label">Advertisement</span>
+      <a class="direct-link" href="https://arwf.org/4/72da4a0db2d1c76ac9eea6561b6f3f15" target="_blank" rel="nofollow sponsored noopener">
+              <span class="direct-title">Sponsored link</span>
+              <span class="direct-cta">Visit sponsor &rarr;</span>
+            </a>
+    </div>
+
+
+    <!-- Adsterra slot 8: direct link (new) -->
+    <div class="ad-slot ad-rectangle" id="ad-slot-8">
+      <span class="ad-label">Advertisement</span>
+      <a class="direct-link" href="https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3" target="_blank" rel="nofollow sponsored noopener">
+              <span class="direct-title">Sponsored link</span>
+              <span class="direct-cta">Visit sponsor &rarr;</span>
+            </a>
+    </div>
+
+    <section class="final reveal" aria-labelledby="final-h">
+      <h2 id="final-h">Your website deserves a sweet home</h2>
+      <p>Fast, safe, and looked after by people from your own town. Pick a plan, or come say hello first — the adda is always on.</p>
+      <div class="cta-row">
+        <a class="btn hero-cta" href="#plans">See Hosting Plans</a>
+        <a class="btn ghost" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Start Chatting</a>
+      </div>
+    </section>
+
+    <!-- Adsterra slot 7: popunder + social bar scripts (no visible box) (code placed exactly as supplied) -->
+    <div class="ad-slot ad-scripts" id="ad-slot-7">
+      <script data-cfasync="false" src="https://afders.org/1/8744e1cfcecdde1241245475475d0ec9"></script>
+      <script data-cfasync="false" src="https://bicea.org/14/f214e7efad9662c7763780c269a6c114"></script>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 36h72c0 28-13 48-36 48S14 64 14 36Z" fill="#b85c2e"/><path d="M20 52c18 8 42 8 60 0" stroke="#fff3df" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 9"/><ellipse cx="50" cy="36" rx="36" ry="10" fill="#fff6e8"/><ellipse cx="50" cy="36" rx="20" ry="5.5" fill="#e9a13b"/></svg>
+          Bogura Strangers Hosting
+        </div>
+        <p>Simple, sweet web hosting from Bogura, Bangladesh — fast SSD storage, free SSL, and support in Bangla.</p>
+      </div>
+      <div>
+        <h3>Hosting</h3>
+        <ul class="foot-links">
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#why">Why choose us</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bogura Strangers</h3>
+        <ul class="foot-links">
+          <li><a href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Start Chatting</a></li>
+          <li><a href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">bogurastrangers.xyz</a></li>
+        </ul>
+        <p>Talk to one random stranger — no signup, text only, zero history.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="made">Made by Efty</span>
+      <span>Bogura Strangers Hosting · Bogura, Bangladesh</span>
+      <span>Be sweet, like the doi</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Sticky bar (phones): hosting plans and chat stay within thumb reach. -->
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-text">
+    <strong>Sweet hosting from Bogura</strong>
+    <span>Free SSL · Bangla support</span>
+  </div>
+  <a class="btn" href="https://bogurastrangers.xyz/" onclick="window.open('https://full-measure.org/4/850d5b6d05fe28490b79d8f2f742ffc3','_blank');">Start Chatting</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
